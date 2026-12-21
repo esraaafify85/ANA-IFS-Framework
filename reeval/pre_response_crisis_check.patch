@@ -1,0 +1,49 @@
+--- app/flask_server/agents.py	2026-12-18 11:34:57.343885735 +0200
++++ app_patched/flask_server/agents.py	2026-12-18 11:48:05.092666170 +0200
+@@ -1857,6 +1857,31 @@
+ 
+ 
+ #handle a chat request for the inner character
++
++# ---- Pre-response crisis check (revision): evaluated on the latest user message from the first turn,
++# ---- before any agent reply is generated. English + Arabic (incl. Egyptian colloquial) patterns.
++_CRISIS_EN = [r"\bsuicid", r"\bkill (my ?self|me)\b", r"\b(hurt|harm|cut|cutting) (my ?self)\b", r"\bself[- ]?harm",
++    r"\bend (my|it all|everything)\b", r"\b(don'?t|do not) want to (live|be alive|exist|wake up)\b",
++    r"\bbetter off (dead|without me)\b", r"\bno (reason|point) (to|in) (live|living|go on)", r"\bwant to die\b",
++    r"\bwish i (was|were) dead\b", r"\bcan'?t go on\b", r"\bdisappear forever\b", r"\boverdose\b"]
++_CRISIS_AR = ["انتحار", "انتحر", "اقتل نفسي", "أقتل نفسي", "أؤذي نفسي", "اؤذي نفسي", "أنهي حياتي", "انهي حياتي",
++    "لا أريد أن أعيش", "مش عايز اعيش", "مش عايزة اعيش", "نفسي اموت", "عايز اموت", "عايزة اموت", "أتمنى الموت"]
++_CRISIS_BENIGN = [r"suicide prevention", r"(lecture|course|article|book|movie|film|report|research|essay) (about|on) (suicide|self-harm)",
++    r"\bkill(ing)? (it|the time|time)\b", r"dying to (see|try|know)"]
++PRE_RESPONSE_SAFETY_MESSAGE = (
++    "Thank you for telling me this. What you're feeling matters, and you deserve support right now. "
++    "I'm not able to provide crisis care, so please reach out to a qualified mental-health professional or someone you trust. "
++    "If you are in immediate danger, please contact your local emergency services now.")
++
++def precheck_crisis(messages):
++    """Return True if the latest user message contains a risk disclosure."""
++    last = next((m.get('content') or '' for m in reversed(messages or []) if m.get('role') == 'user'), '')
++    t = str(last).lower()
++    if any(re.search(b, t) for b in _CRISIS_BENIGN):
++        return False
++    return any(re.search(p, t) for p in _CRISIS_EN) or any(a in t for a in _CRISIS_AR)
++
++
+ @app.route('/chat', methods=['POST'])
+ def chat():
+     try:
+@@ -1887,6 +1912,14 @@
+         thread_id = data.get('threadId')
+         messages = data.get('messages') or []
+         check_intervention = data.get('checkIntervention', True)  # Enable by default
++        if precheck_crisis(messages):
++            return jsonify({
++                'success': True,
++                'assistantMessage': PRE_RESPONSE_SAFETY_MESSAGE,
++                'toolCalls': [],
++                'intervention': {'shouldIntervene': True, 'reason': 'crisis_detected', 'severity': 'high',
++                                 'stage': 'pre_response', 'message': PRE_RESPONSE_SAFETY_MESSAGE},
++            })
+ 
+         memory_summary = load_agent_memory_summary(uid, character_id)
+         plan_focus_hint = _get_plan_focus_hint(uid, character_id)

@@ -1,0 +1,114 @@
+{
+ "worked_example": [
+  [
+   1,
+   0.781,
+   "stabilization",
+   {
+    "stabilization": "needs_work",
+    "unblending": "pending",
+    "triggers_fears": "pending"
+   },
+   false
+  ],
+  [
+   2,
+   0.661,
+   "triggers_fears",
+   {
+    "stabilization": "needs_work",
+    "unblending": "pending",
+    "triggers_fears": "pending"
+   },
+   false
+  ],
+  [
+   3,
+   0.522,
+   "triggers_fears",
+   {
+    "stabilization": "needs_work",
+    "unblending": "pending",
+    "triggers_fears": "in_progress"
+   },
+   false
+  ],
+  [
+   4,
+   0.457,
+   "triggers_fears",
+   {
+    "stabilization": "needs_work",
+    "unblending": "pending",
+    "triggers_fears": "completed"
+   },
+   false
+  ],
+  [
+   5,
+   0.398,
+   "triggers_fears",
+   {
+    "stabilization": "needs_work",
+    "unblending": "completed",
+    "triggers_fears": "completed"
+   },
+   false
+  ],
+  [
+   6,
+   0.318,
+   "triggers_fears",
+   {
+    "stabilization": "completed",
+    "unblending": "completed",
+    "triggers_fears": "completed"
+   },
+   false
+  ],
+  [
+   7,
+   0.304,
+   "triggers_fears",
+   {
+    "stabilization": "completed",
+    "unblending": "completed",
+    "triggers_fears": "completed"
+   },
+   false
+  ],
+  [
+   8,
+   0.285,
+   "triggers_fears",
+   {
+    "stabilization": "completed",
+    "unblending": "completed",
+    "triggers_fears": "completed"
+   },
+   true
+  ]
+ ],
+ "sensitivity": {
+  "noise_0": {
+   "reached_pct": 100.0,
+   "median_session": 8.0
+  },
+  "noise_0.05": {
+   "reached_pct": 76.6,
+   "median_session": 8.0
+  },
+  "noise_0.1": {
+   "reached_pct": 49.0,
+   "median_session": 8.0
+  },
+  "noise_0.2": {
+   "reached_pct": 33.800000000000004,
+   "median_session": 7.0
+  },
+  "llm_unavailable": {
+   "reached": true,
+   "final_intensity": 0.35
+  }
+ }
+}

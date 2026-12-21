@@ -1,0 +1,21 @@
+{
+ "rows_part1": 945093,
+ "classes": 10,
+ "class_counts": {
+  "addictive_part": 100000,
+  "avoidant_part": 100000,
+  "blamer": 100000,
+  "controller": 100000,
+  "fearful_part": 45093,
+  "inner_critic": 100000,
+  "perfectionist": 100000,
+  "pleaser": 100000,
+  "procrastinator": 100000,
+  "victimized_part": 100000
+ },
+ "n_eval": 8000,
+ "dup_rows": 0,
+ "lookup_q1_1_acc": 0.5,
+ "q1_1_unique": 13,
+ "rf_acc": 0.891875
+}

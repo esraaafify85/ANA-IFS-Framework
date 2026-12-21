@@ -1,0 +1,18 @@
+{
+ "train_n": 28709,
+ "test_n": 7178,
+ "classes": [
+  "angry",
+  "disgust",
+  "fear",
+  "happy",
+  "neutral",
+  "sad",
+  "surprise"
+ ],
+ "HOG+LinearSVM": [
+  0.443856227361382,
+  0.39745823737986335
+ ],
+ "majority": 0.24714405126776262
+}

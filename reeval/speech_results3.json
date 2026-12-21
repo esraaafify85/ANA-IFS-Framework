@@ -1,0 +1,108 @@
+{
+ "composition": {
+  "CREMA-D": {
+   "angry": 0,
+   "fear": 0,
+   "happy": 0,
+   "neutral": 0,
+   "sad": 1,
+   "surprise": 0
+  },
+  "RAVDESS": {
+   "angry": 192,
+   "fear": 192,
+   "happy": 192,
+   "neutral": 96,
+   "sad": 191,
+   "surprise": 192
+  },
+  "TESS": {
+   "angry": 400,
+   "fear": 400,
+   "happy": 400,
+   "neutral": 496,
+   "sad": 400,
+   "surprise": 400
+  }
+ },
+ "dups": 97,
+ "n": 3455,
+ "speakers": 27,
+ "random|KNN": [
+  0.8127351664254703,
+  0.8146061313059545
+ ],
+ "random|SVM": [
+  0.8370477568740955,
+  0.8384113323546426
+ ],
+ "random|RF": [
+  0.860492040520984,
+  0.8628048558139033
+ ],
+ "random|MLP": [
+  0.8680173661360348,
+  0.8694726856730983
+ ],
+ "speaker_indep|KNN": [
+  0.3748191027496382,
+  0.38996817536307754
+ ],
+ "speaker_indep|SVM": [
+  0.32243125904486253,
+  0.3170006405552813
+ ],
+ "speaker_indep|RF": [
+  0.3898697539797395,
+  0.39623503508406827
+ ],
+ "speaker_indep|MLP": [
+  0.3626628075253256,
+  0.3631037703025535
+ ],
+ "speaker_bootstrap_vs_KNN": {
+  "SVM": {
+   "diff": -0.05238784370477567,
+   "ci95": [
+    -0.1028931218795623,
+    0.14786128573165405
+   ],
+   "p_two_sided": 0.467
+  },
+  "RF": {
+   "diff": 0.015050651230101297,
+   "ci95": [
+    -0.04856970052995077,
+    0.1274310657696733
+   ],
+   "p_two_sided": 0.643
+  },
+  "MLP": {
+   "diff": -0.012156295224312608,
+   "ci95": [
+    -0.049630605077970014,
+    0.12938530878404284
+   ],
+   "p_two_sided": 0.817
+  }
+ },
+ "cross_corpus": {
+  "TESS->RAVDESS|KNN": 0.2333965844402277,
+  "TESS->RAVDESS|SVM": 0.1954459203036053,
+  "TESS->RAVDESS|RF": 0.27609108159392787,
+  "TESS->RAVDESS|majority_chance": 0.18216318785578747,
+  "TESS->RAVDESS|uniform_chance": 0.16666666666666666,
+  "TESS->RAVDESS|n_test": 1054,
+  "RAVDESS->TESS|KNN": 0.2704166666666667,
+  "RAVDESS->TESS|SVM": 0.23916666666666667,
+  "RAVDESS->TESS|RF": 0.30875,
+  "RAVDESS->TESS|majority_chance": 0.16666666666666666,
+  "RAVDESS->TESS|uniform_chance": 0.16666666666666666,
+  "RAVDESS->TESS|n_test": 2400
+ },
+ "latency_ms": {
+  "feature_extraction_median": 19.778977999976632,
+  "feature_extraction_p95": 27.380813499988207,
+  "knn_predict_median": 0.6351805839999543
+ }
+}
